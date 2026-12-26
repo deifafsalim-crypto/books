@@ -17,7 +17,7 @@ function render() {
   const { parts: [a = '', b0, c], q } = route(), app = $('#app'); let b = b0;
   if (MANAGER && a === 'admin') {
     $('#css-store').disabled = true; $('#css-admin').disabled = false; document.documentElement.removeAttribute('style');
-    if (!GH.cfg && /\.github\.io$/i.test(location.hostname)) b = 'connect'; // على الموقع المنشور: الدخول أولًا
+    if (!GH.cfg && LIVE_SITE) b = 'connect'; // على الموقع المنشور: الدخول أولًا
     const r = (Object.hasOwn(ADMIN, b || 'home') ? ADMIN[b || 'home'](c, q) : null) || ['books', 'غير موجود', html`<div class="none"><p>ربما حُذف هذا العنصر.</p><a class="btn" href="#/admin/books">الكتب</a></div>`];
     app.innerHTML = String(shell(...r)); document.body.className = 'adm'; document.title = `${r[1]} | الإدارة`; mountAdmin();
   } else {

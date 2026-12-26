@@ -23,6 +23,7 @@ const DEFAULTS = {
 };
 const MANAGER = document.body.dataset.mode === 'admin'; // admin.html للمدير، و index.html للزبائن
 let dirty = false, demo = false;
+const LIVE_SITE = /\.github\.io$/i.test(location.hostname);
 const LISTS = ['categories', 'banners', 'books', 'offers', 'authors', 'houses', 'faq'];
 const nextId = (l) => Math.max(0, ...l.map((x) => +x.id || 0)) + 1;
 /* يكمّل البيانات الناقصة، ويضيف ملفًا لكل مؤلف أو مكتبة ذُكرت في كتاب */

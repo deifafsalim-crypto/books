@@ -1,0 +1,4 @@
+#toast{position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%);z-index:60;width:max-content;max-width:min(460px,92vw);background:#392B23;color:#F8F5EE;padding:.8rem 1.3rem;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 12px 36px -12px rgb(57 43 35/.7)}#toast.bad{background:#96321F}
+.adm #toast{bottom:auto;top:1rem}
+.back{background:#A5D4E5;color:#392B23;text-align:center;padding:.5rem 1rem}.back a{font-weight:500;margin-inline-start:.8rem}
+@view-transition{navigation:auto}

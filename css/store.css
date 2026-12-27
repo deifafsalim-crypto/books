@@ -127,3 +127,10 @@ dialog{margin:auto;border:0;color:inherit}dialog::backdrop{background:rgb(57 43 
 .cap{align-content:normal}.go{grid-row:6}.buy [data-buy]>.price{font-size:1.75rem;margin-inline-end:.8rem}
 @media(max-width:1100px) and (min-width:561px){.books.late>:nth-child(n+4){display:none}}@media(max-width:560px){.books.late>:nth-child(5){display:none}}
 .desc h3{font-size:1.15rem;font-weight:500;margin:1.3rem 0 .3rem}.desc ul{list-style:disc;padding-inline-start:1.3rem;margin-block:.6rem}.desc strong{font-weight:600}.cimg{width:46%;height:calc(100% + 3rem);object-fit:cover;margin:-1.5rem 0 -1.5rem -1.5rem;flex:none}
+/* زر اللغة، والعرض من اليسار إلى اليمين */
+.tools .lang{width:auto;padding-inline:.7rem;text-decoration:none;font-size:.95rem}
+[dir=ltr] body{line-height:1.6}[dir=ltr] .cover::after{background:linear-gradient(to right,rgb(255 255 255/.18),rgb(0 0 0/.13) 1.6%,transparent 4%)}
+[dir=ltr] .fav:not(.btn){margin:-8px -11px -8px 0}[dir=ltr] .cimg{margin:-1.5rem -1.5rem -1.5rem 0}[dir=ltr] .pager .i{transform:scaleX(-1)}[dir=ltr] .qty{flex-direction:row-reverse}
+[dir=ltr] .filter input[name=min],[dir=ltr] .filter input[name=max]{text-align:left}[dir=ltr] .face img{border-radius:0 0 2px 0}
+[dir=ltr] :is(.brief,.desc p,.desc li,.desc h3,.faq p,.faq summary,.msg pre){unicode-bidi:plaintext}
+@media(max-width:400px){.tools .lang{padding-inline:.4rem}.tools>*{width:42px}}

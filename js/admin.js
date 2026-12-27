@@ -19,7 +19,7 @@ const gate = (here, title, body) => html`<main id="main" class="gate" tabindex="
 
 const field = (f, v) => { const id = `f-${f.name}`; v ??= f.def ?? '';
   if (f.type === 'check') return html`<label class="check"><input type="checkbox" id="${id}" name="${f.name}"${raw(v ? ' checked' : '')}>${f.label}</label>`;
-  const c = f.type === 'textarea' ? html`<textarea id="${id}" name="${f.name}" rows="${f.rows || 4}">${v}</textarea>` : f.type === 'select' ? html`<select id="${id}" name="${f.name}">${f.options.map(([k, t]) => html`<option value="${k}"${raw(String(v) === String(k) ? ' selected' : '')}>${t}</option>`)}</select>`
+  const c = f.type === 'textarea' ? html`<textarea id="${id}" name="${f.name}" rows="${f.rows || 4}"${raw(f.ltr ? ' dir="ltr"' : '')}>${v}</textarea>` : f.type === 'select' ? html`<select id="${id}" name="${f.name}">${f.options.map(([k, t]) => html`<option value="${k}"${raw(String(v) === String(k) ? ' selected' : '')}>${t}</option>`)}</select>`
     : f.type === 'image' ? html`<span class="imgline">${v ? html`<img src="${img(v)}" alt="الصورة الحالية"><label class="check"><input type="checkbox" name="${f.name}_remove">إزالة الصورة</label>` : ''}<input type="file" id="${id}" name="${f.name}" accept="image/*"></span>`
     : html`<input id="${id}" name="${f.name}" type="${{ color: 'color', date: 'date', datetime: 'datetime-local', password: 'password', number: 'number' }[f.type] || 'text'}" value="${v}"${raw(f.ltr ? ' dir="ltr"' : '')}${raw(f.mode ? ` inputmode="${f.mode}"` : '')}${raw(f.list ? ` list="${f.list}"` : '')} autocomplete="off">`;
   return html`<div class="field${f.wide || f.type === 'textarea' ? ' wide' : ''}"><label for="${id}">${f.label}</label>${c}<small data-hint="${f.hint || ''}">${f.hint || ''}</small></div>`; };

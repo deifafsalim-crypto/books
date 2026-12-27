@@ -2,7 +2,7 @@
 const badge = (s, n) => { const e = $(s); if (e) { e.textContent = n; e.hidden = !n; } };
 function paint() {
   const l = FAV.read(); badge('[data-favcount]', l.length); badge('[data-cartcount]', cart().reduce((a, x) => a + x.qty, 0));
-  for (const b of $$('[data-fav]')) { const on = l.includes(b.dataset.fav), t = $('span', b); b.setAttribute('aria-pressed', on); if (t) t.textContent = on ? 'في المفضلة' : 'المفضلة'; }
+  for (const b of $$('[data-fav]')) { const on = l.includes(b.dataset.fav), t = $('span', b); b.setAttribute('aria-pressed', on); if (t) t.textContent = on ? tr('في المفضلة') : tr('المفضلة'); }
 }
 let current = null, adminFresh = false;
 const route = () => { const h = location.hash.startsWith('#/') ? location.hash.slice(2) : '', [p, q] = h.split('?'); return { parts: p.split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), q: new URLSearchParams(q) }; };
@@ -10,8 +10,8 @@ const route = () => { const h = location.hash.startsWith('#/') ? location.hash.s
 function theme() { const ic = $('link[rel=icon]'); if (ic) { const h = S().favicon ? img(S().favicon, true) : 'icon.svg'; if (ic.getAttribute('href') !== h) { ic.removeAttribute('type'); ic.href = h; } } const s = S(), r = document.documentElement.style; for (const [k, v] of [['ivory', 'c_bg'], ['sand', 'c_sand'], ['brown', 'c_dark'], ['gold', 'c_gold'], ['olive', 'c_olive'], ['blue', 'c_blue']]) /^#[0-9a-f]{6}$/i.test(s[v]) && s[v].toLowerCase() !== DEFAULTS[v].toLowerCase() ? r.setProperty(`--${k}`, s[v]) : r.removeProperty(`--${k}`); }
 function showStore(a, r) {
   $('#css-store').disabled = false; if (MANAGER) $('#css-admin').disabled = true; theme();
-  r ||= ['هذه الصفحة غير موجودة', page('هذه الصفحة غير موجودة', html`<div class="empty"><p>ربما أُزيل الكتاب، أو نُشر قبل لحظات فانتظر دقيقة ثم حدّث الصفحة.</p><a class="btn main" href="#/books">عرض جميع الكتب</a></div>`)];
-  $('#app').innerHTML = String(layout(a, r[1])); document.body.className = r[2] || ''; document.title = r[0] ? `${r[0]} | ${S().site_name}` : `${S().site_name}، ${S().site_tagline}`; mountStore();
+  r ||= [tr('هذه الصفحة غير موجودة'), page(tr('هذه الصفحة غير موجودة'), html`<div class="empty"><p>${tr('ربما أُزيل الكتاب، أو نُشر قبل لحظات فانتظر دقيقة ثم حدّث الصفحة.')}</p><a class="btn main" href="#/books">${tr('عرض جميع الكتب')}</a></div>`)];
+  $('#app').innerHTML = String(layout(a, r[1])); document.body.className = r[2] || ''; document.title = r[0] ? `${r[0]} | ${S().site_name}` : S().site_name + COMMA + S().site_tagline; mountStore();
 }
 function render() {
   const { parts: [a = '', b0, c], q } = route(), app = $('#app'); let b = b0;
@@ -34,7 +34,7 @@ function mountStore() {
   $('[data-search]').onclick = openFind; if ($('[data-search2]')) $('[data-search2]').onclick = openFind; $('[data-close]').onclick = () => finder.close(); finder.onclick = (e) => { if (e.target === finder || e.target.closest('.hits a')) finder.close(); };
   $('[data-skip]').onclick = (e) => { e.preventDefault(); $('#main').focus(); };
   $('[data-find]').onsubmit = (e) => { e.preventDefault(); const q = fq.value.trim(); finder.close(); location.hash = q ? `#/books?q=${encodeURIComponent(q)}` : '#/books'; };
-  fq.oninput = () => { const q = fq.value.trim(); if (q.length < 2) return hits.replaceChildren(); const r = search(shown(), q).slice(0, 6); hits.innerHTML = String(r.length ? html`${r.map((b) => html`<li><a href="${link(b)}">${b.images?.length ? html`<img src="${img(b.images[0], true)}" alt="">` : html`<i style="background:${okColor(b.color)}"></i>`}<b>${b.title}</b><small>${b.author}</small><span>${money(final(b))}</span></a></li>`)}` : html`<li>لا نتائج مطابقة. جرّب كلمة أقصر.</li>`); };
+  fq.oninput = () => { const q = fq.value.trim(); if (q.length < 2) return hits.replaceChildren(); const r = search(shown(), q).slice(0, 6); hits.innerHTML = String(r.length ? html`${r.map((b) => html`<li><a href="${link(b)}">${b.images?.length ? html`<img src="${img(b.images[0], true)}" alt="">` : html`<i style="background:${okColor(b.color)}"></i>`}<b>${b.title}</b><small>${b.author}</small><span>${money(final(b))}</span></a></li>`)}` : html`<li>${tr('لا نتائج مطابقة. جرّب كلمة أقصر.')}</li>`); };
   const f = $('[data-filter]'); if (f) { f.onsubmit = (e) => { e.preventDefault(); f.onchange(); }; f.onchange = () => { const s = new URLSearchParams([...new FormData(f)].filter(([k, v]) => v && !(k === 'sort' && v === (f.dataset.filter === 'offers' ? 'off' : 'new')))).toString(); location.hash = `#/${f.dataset.filter}${s ? '?' + s : ''}`; }; }
   const art = $('[data-code]'); if (art) mountBookPage(art);
   mountInstall();
@@ -42,7 +42,7 @@ function mountStore() {
   const ul = $('ul', s), show = (v) => $('.now').replaceChildren($('template', v).content.cloneNode(true));
   const open = (v) => { for (const x of $$('.vol', s)) { x.classList.toggle('open', x === v); $('.spine', x).setAttribute('aria-expanded', x === v); } show(v); if (ul.scrollWidth > ul.clientWidth) setTimeout(() => { const a = v.getBoundingClientRect(), b = ul.getBoundingClientRect(); ul.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: 'smooth' }); }, 560); };
   s.onclick = (e) => { const b = e.target.closest('.spine'); if (b) b.parentNode.classList.contains('open') ? $('.face', b.parentNode).click() : open(b.parentNode); };
-  s.onkeydown = (e) => { const n = e.key === 'ArrowLeft' ? 'nextElementSibling' : e.key === 'ArrowRight' ? 'previousElementSibling' : '', v = n && e.target.closest('.vol')?.[n]; if (v) { e.preventDefault(); $('.spine', v).focus(); open(v); } };
+  s.onkeydown = (e) => { const n = e.key === (EN ? 'ArrowRight' : 'ArrowLeft') ? 'nextElementSibling' : e.key === (EN ? 'ArrowLeft' : 'ArrowRight') ? 'previousElementSibling' : '', v = n && e.target.closest('.vol')?.[n]; if (v) { e.preventDefault(); $('.spine', v).focus(); open(v); } };
   show($('.vol.open', s));
 }
 function mountBookPage(art) {
@@ -52,14 +52,15 @@ function mountBookPage(art) {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.ed) { ed = t.dataset.ed; qty = 1; draw(); $(`[data-ed=${ed}]`, box).focus(); } else if (t.dataset.n) { qty = Math.min(99, Math.max(1, qty + +t.dataset.n)); draw(); ($(`[data-n="${t.dataset.n}"]:not(:disabled)`, box) || $('[data-n="1"]', box)).focus(); }
     else if (t.dataset.add) { e.stopPropagation(); addToList(b.code, ed, qty); }
-    else if ('share' in t.dataset) { const url = shareUrl(b); try { if (navigator.share) await navigator.share({ title: b.title, text: b.author ? `${b.title}، ${b.author}` : b.title, url }); else { await navigator.clipboard.writeText(url); toast('نُسخ رابط الكتاب.'); } } catch (x) { if (x.name !== 'AbortError') toast(url); } }
+    else if ('share' in t.dataset) { const url = shareUrl(b); try { if (navigator.share) await navigator.share({ title: b.title, text: b.author ? b.title + COMMA + b.author : b.title, url }); else { await navigator.clipboard.writeText(url); toast(tr('نُسخ رابط الكتاب.')); } } catch (x) { if (x.name !== 'AbortError') toast(url); } }
   };
   for (const t of $$('[data-img]')) t.onclick = () => { for (const x of $$('[data-img]')) x.removeAttribute('aria-current'); t.setAttribute('aria-current', 'true'); $('.main-img img').src = img(t.dataset.img); };
-  const zoom = () => { $('img', lb).src = $('.main-img img').src; $('img', lb).alt = `غلاف ${b.title}`; lb.showModal(); }; if ($('[data-zoom]')) { $('[data-zoom]').onclick = zoom; $('.main-img img').onclick = zoom; } lb.onclick = () => lb.close();
+  const zoom = () => { $('img', lb).src = $('.main-img img').src; $('img', lb).alt = tr('غلاف {x}', { x: b.title }); lb.showModal(); }; if ($('[data-zoom]')) { $('[data-zoom]').onclick = zoom; $('.main-img img').onclick = zoom; } lb.onclick = () => lb.close();
 }
 let PREVIEW = null;
-function addToList(code, ed, n = 1) { const l = CART.read(), x = l.find((i) => i.code === code && i.ed === ed); if (x) x.qty = Math.min(99, x.qty + n); else { if (l.length >= 30) return toast('القائمة ممتلئة: 30 كتابًا في الرسالة الواحدة.', true); l.push({ code, ed, qty: n }); } CART.write(l); paint(); toast(`أُضيف «${byCode(code)?.title || ''}» إلى قائمة الطلب.`); }
+function addToList(code, ed, n = 1) { const l = CART.read(), x = l.find((i) => i.code === code && i.ed === ed); if (x) x.qty = Math.min(99, x.qty + n); else { if (l.length >= 30) return toast(tr('القائمة ممتلئة: 30 كتابًا في الرسالة الواحدة.'), true); l.push({ code, ed, qty: n }); } CART.write(l); paint(); toast(tr('أُضيف «{x}» إلى قائمة الطلب.', { x: byCode(code)?.title || '' })); }
 document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-lang]')) { e.preventDefault(); return setLang(EN ? 'ar' : 'en'); }
   const f = e.target.closest('[data-fav]'), a = e.target.closest('[data-add]'), q = e.target.closest('[data-q]');
   if (f) { const c = f.dataset.fav, l = FAV.read(); FAV.write(l.includes(c) ? l.filter((x) => x !== c) : [c, ...l]); route().parts[0] === 'favorites' ? render() : paint(); }
   if (a && !a.closest('.buy')) { const b = byCode(a.dataset.add); if (b) addToList(b.code, edOf(b)); }
@@ -74,7 +75,7 @@ addEventListener('appinstalled', () => { installer = null; mountInstall(); });
 function mountInstall() {
   const box = $('[data-installbox]'); if (!box) return;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), done = matchMedia('(display-mode: standalone)').matches || navigator.standalone; box.hidden = done || MANAGER || !(installer || ios);
-  $('p', box).textContent = ios ? 'في سفاري: اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».' : 'تظهر أيقونة المتجر على شاشة هاتفك ويفتح مثل أي تطبيق.'; const b = $('[data-install]', box); b.hidden = !installer; b.onclick = async () => { const p = installer; installer = null; await p.prompt(); mountInstall(); };
+  $('p', box).textContent = ios ? tr('في سفاري: اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».') : tr('تظهر أيقونة المتجر على شاشة هاتفك ويفتح مثل أي تطبيق.'); const b = $('[data-install]', box); b.hidden = !installer; b.onclick = async () => { const p = installer; installer = null; await p.prompt(); mountInstall(); };
 }
 if (!MANAGER && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { /* الموقع يعمل بدونه */ });
 
@@ -95,6 +96,6 @@ addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 (() => {
   demo = MANAGER && !GH.cfg; if (MANAGER && !location.hash) history.replaceState(null, '', '#/admin');
   const s = document.createElement('script'); s.src = `data/store.js?t=${Math.floor(Date.now() / 6e4)}`;
-  s.onload = () => { D = shape(window.STORE); show(); };
-  s.onerror = () => { $('#app').innerHTML = '<p style="padding:3rem">تعذّر تحميل الكتب. تحقق من الاتصال ثم حدّث الصفحة.</p>'; }; document.head.append(s);
+  s.onload = () => { D = shape(window.STORE); if (EN && !S().en_on) return setLang('ar'); if (!MANAGER) localize(D); show(); };
+  s.onerror = () => { $('#app').innerHTML = String(html`<p style="padding:3rem">${tr('تعذّر تحميل الكتب. تحقق من الاتصال ثم حدّث الصفحة.')}</p>`); }; document.head.append(s);
 })();

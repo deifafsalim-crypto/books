@@ -91,7 +91,10 @@ window.STORE = {
    "image": "banner",
    "color": "#829078",
    "place": "home",
-   "sample": true
+   "sample": true,
+   "title_en": "Not sure where to start?",
+   "body_en": "Start with a short tale, or a long journey with Ibn Battuta.",
+   "button_en": "History and travel books"
   }
  ],
  "books": [
@@ -124,7 +127,10 @@ window.STORE = {
    "status": "auto",
    "brief": "كيف تُقاس الحروف بالنقطة، ولماذا يبدو الألف مستقيمًا وهو يميل قليلًا. تمارين متدرجة لمن يمسك القلم أول مرة.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "The Balance of the Line",
+   "brief_en": "How letters are measured by the dot, and why the alif looks straight while leaning slightly. Graded exercises for first-time pen holders.",
+   "sub_en": "An introduction to Arabic calligraphy"
   },
   {
    "code": "BK-002",
@@ -155,7 +161,10 @@ window.STORE = {
    "status": "auto",
    "brief": "من نطق الحروف إلى أول فقرة تكتبها بنفسك، بشرح عربي واضح وأمثلة من الحياة اليومية.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "English Step by Step",
+   "brief_en": "From the sounds of the letters to the first paragraph you write yourself, explained in clear Arabic with everyday examples.",
+   "sub_en": "For beginners"
   },
   {
    "code": "BK-003",
@@ -186,7 +195,10 @@ window.STORE = {
    "status": "soon",
    "brief": "سبع سفرات، وفي كل واحدة عجيبة جديدة: جزيرة تتحرك، وطائر يحجب الشمس، ووادٍ من الألماس.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "Sinbad",
+   "brief_en": "Seven voyages, each with a new wonder: an island that moves, a bird that hides the sun, and a valley of diamonds.",
+   "sub_en": "The Seven Voyages"
   },
   {
    "code": "BK-004",
@@ -217,7 +229,10 @@ window.STORE = {
    "status": "auto",
    "brief": "حكايات قصيرة مضحكة عن جحا وحماره، تصلح للقراءة بصوت عالٍ.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "Tales of Juha",
+   "brief_en": "Short, funny stories about Juha and his donkey, good for reading aloud.",
+   "sub_en": "Stories for children"
   },
   {
    "code": "BK-005",
@@ -248,7 +263,9 @@ window.STORE = {
    "status": "auto",
    "brief": "رجل ينتظر سفينته، وأهل المدينة يسألونه قبل الرحيل عن الحب والعمل والأبناء والموت.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "The Prophet",
+   "brief_en": "A man waits for his ship, and before he leaves the townspeople ask him about love, work, children and death."
   },
   {
    "code": "BK-006",
@@ -280,7 +297,9 @@ window.STORE = {
    "brief": "سيرة طه حسين من القرية إلى الأزهر ثم إلى باريس، يرويها بضمير الغائب كأنه يحكي عن صبي يعرفه جيدًا.",
    "desc": "",
    "fresh": true,
-   "ePrice": 2500
+   "ePrice": 2500,
+   "title_en": "The Days",
+   "brief_en": "Taha Hussein’s life from the village to Al-Azhar and then Paris, told in the third person as if about a boy he knows well."
   },
   {
    "code": "BK-007",
@@ -311,7 +330,9 @@ window.STORE = {
    "status": "auto",
    "brief": "رحلة متخيَّلة إلى العالم الآخر، يلتقي فيها ابن القارح بالشعراء ويسألهم عن أبياتهم.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "The Epistle of Forgiveness",
+   "brief_en": "An imagined journey to the afterlife, where Ibn al-Qarih meets the poets and asks them about their verses."
   },
   {
    "code": "BK-008",
@@ -342,7 +363,9 @@ window.STORE = {
    "status": "auto",
    "brief": "المراثي التي جعلت من أخيها صخر أشهر أخ في الشعر العربي.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "Poems of Al-Khansa",
+   "brief_en": "The elegies that made her brother Sakhr the best-known brother in Arabic poetry."
   },
   {
    "code": "BK-009",
@@ -373,7 +396,9 @@ window.STORE = {
    "status": "auto",
    "brief": "معرض ساخر لأهل البخل: حيلهم وحججهم وموائدهم، بقلم كاتب يستمتع بكل تفصيلة.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "The Book of Misers",
+   "brief_en": "A satirical gallery of misers: their tricks, arguments and dinner tables, by a writer who enjoys every detail."
   },
   {
    "code": "BK-010",
@@ -404,7 +429,9 @@ window.STORE = {
    "status": "auto",
    "brief": "طفل ينشأ وحيدًا على جزيرة وتربّيه ظبية، ثم يصل بعقله وحده إلى أسئلة الفلاسفة.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "Hayy ibn Yaqzan",
+   "brief_en": "A child grows up alone on an island, raised by a gazelle, and reaches the philosophers’ questions by reason alone."
   },
   {
    "code": "BK-011",
@@ -435,7 +462,10 @@ window.STORE = {
    "status": "auto",
    "brief": "أشهر ما كُتب في الحب بالأندلس: علاماته وأسبابه وآفاته، بأخبار عاشها ابن حزم أو سمعها.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "The Ring of the Dove",
+   "brief_en": "The best-known work on love from Al-Andalus: its signs, causes and troubles, with stories Ibn Hazm lived or heard.",
+   "sub_en": "On love and lovers"
   },
   {
    "code": "BK-012",
@@ -466,7 +496,10 @@ window.STORE = {
    "status": "auto",
    "brief": "خرج من طنجة وعمره إحدى وعشرون سنة قاصدًا الحج، وعاد بعد نحو ثلاثين عامًا بأخبار ظفار وقلهات ودلهي وجزر المالديف.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "The Travels of Ibn Battuta",
+   "brief_en": "He left Tangier at twenty-one for the Hajj, and returned some thirty years later with news of Dhofar, Qalhat, Delhi and the Maldives.",
+   "sub_en": "A gift to those who contemplate the wonders of cities"
   },
   {
    "code": "BK-013",
@@ -497,7 +530,9 @@ window.STORE = {
    "status": "auto",
    "brief": "المديح والفخر والحكمة، في أبيات ما زالت تجري على ألسنة الناس بعد ألف سنة.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "Poems of Al-Mutanabbi",
+   "brief_en": "Praise, pride and wisdom, in lines people still quote a thousand years later."
   },
   {
    "code": "BK-014",
@@ -528,7 +563,9 @@ window.STORE = {
    "status": "auto",
    "brief": "كيف تنشأ الدول وكيف تهرم. كتاب بدأ مقدمةً لتاريخ طويل، ثم صار أشهر من التاريخ نفسه.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "The Muqaddimah",
+   "brief_en": "How states rise and how they age. It began as the introduction to a long history, then became more famous than the history itself."
   },
   {
    "code": "BK-015",
@@ -559,7 +596,10 @@ window.STORE = {
    "status": "auto",
    "brief": "شهرزاد تؤجّل موتها بحكاية، وتترك كل حكاية مفتوحة على التي بعدها.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "One Thousand and One Nights",
+   "brief_en": "Scheherazade puts off her death with a story, and leaves each one open onto the next.",
+   "sub_en": "Volume one"
   },
   {
    "code": "BK-016",
@@ -590,7 +630,9 @@ window.STORE = {
    "status": "auto",
    "brief": "حكايات على ألسنة الحيوان، ظاهرها تسلية وباطنها نصيحة للملوك.",
    "desc": "",
-   "fresh": true
+   "fresh": true,
+   "title_en": "Kalila and Dimna",
+   "brief_en": "Tales told by animals: entertainment on the surface, advice for kings underneath."
   }
  ],
  "authors": [
@@ -598,67 +640,89 @@ window.STORE = {
    "id": 1,
    "name": "ابن المقفّع",
    "bio": "كاتب ومترجم من القرن الثاني الهجري، نقل «كليلة ودمنة» إلى العربية.",
-   "sample": true
+   "sample": true,
+   "name_en": "Ibn al-Muqaffa",
+   "bio_en": "An eighth-century writer and translator who brought Kalila and Dimna into Arabic."
   },
   {
    "id": 2,
    "name": "ابن خلدون",
    "bio": "مؤرخ وُلد في تونس عام 1332، ويُعد من رواد علم الاجتماع.",
-   "sample": true
+   "sample": true,
+   "name_en": "Ibn Khaldun",
+   "bio_en": "A historian born in Tunis in 1332, regarded as a pioneer of sociology."
   },
   {
    "id": 3,
    "name": "ابن بطوطة",
    "bio": "رحّالة من طنجة، جاب العالم المعروف في زمنه نحو ثلاثين عامًا.",
-   "sample": true
+   "sample": true,
+   "name_en": "Ibn Battuta",
+   "bio_en": "A traveller from Tangier who spent some thirty years crossing the world known in his time."
   },
   {
    "id": 4,
    "name": "الجاحظ",
    "bio": "أديب البصرة وكاتبها الساخر، من أعلام العصر العباسي.",
-   "sample": true
+   "sample": true,
+   "name_en": "Al-Jahiz",
+   "bio_en": "The satirist of Basra, and a leading writer of the Abbasid age."
   },
   {
    "id": 5,
    "name": "المتنبي",
    "bio": "شاعر وُلد في الكوفة، وملأ الدنيا وشغل الناس.",
-   "sample": true
+   "sample": true,
+   "name_en": "Al-Mutanabbi",
+   "bio_en": "A poet born in Kufa, among the most quoted in Arabic."
   },
   {
    "id": 6,
    "name": "جبران خليل جبران",
    "bio": "كاتب ورسام لبناني، كتب بالعربية والإنجليزية.",
-   "sample": true
+   "sample": true,
+   "name_en": "Kahlil Gibran",
+   "bio_en": "A Lebanese writer and artist who wrote in Arabic and English."
   },
   {
    "id": 7,
    "name": "طه حسين",
    "bio": "أديب مصري لُقّب بعميد الأدب العربي.",
-   "sample": true
+   "sample": true,
+   "name_en": "Taha Hussein",
+   "bio_en": "An Egyptian writer known as the Dean of Arabic Literature."
   },
   {
    "id": 8,
    "name": "ابن حزم الأندلسي",
    "bio": "فقيه وأديب من قرطبة.",
-   "sample": true
+   "sample": true,
+   "name_en": "Ibn Hazm",
+   "bio_en": "A jurist and writer from Cordoba."
   },
   {
    "id": 9,
    "name": "أبو العلاء المعرّي",
    "bio": "شاعر وفيلسوف من معرّة النعمان.",
-   "sample": true
+   "sample": true,
+   "name_en": "Abu al-Ala al-Maarri",
+   "bio_en": "A poet and philosopher from Maarrat al-Numan."
   },
   {
    "id": 10,
    "name": "ابن طفيل",
    "bio": "فيلسوف وطبيب أندلسي.",
-   "sample": true
+   "sample": true,
+   "name_en": "Ibn Tufayl",
+   "bio_en": "An Andalusian philosopher and physician."
   },
   {
    "id": 11,
    "name": "الخنساء",
    "bio": "تماضر بنت عمرو، أشهر شواعر العرب في الرثاء.",
-   "sample": true
+   "sample": true,
+   "name_en": "Al-Khansa",
+   "bio_en": "Tumadir bint Amr, the most celebrated Arab woman poet of elegy."
   }
  ],
  "houses": [
@@ -666,31 +730,36 @@ window.STORE = {
    "id": 1,
    "name": "دار الأفلاج (تجريبية)",
    "kind": "publisher",
-   "sample": true
+   "sample": true,
+   "name_en": "Al Aflaj Press (sample)"
   },
   {
    "id": 2,
    "name": "مكتبة الباحة (تجريبية)",
    "kind": "library",
-   "sample": true
+   "sample": true,
+   "name_en": "Al Baha Bookshop (sample)"
   },
   {
    "id": 3,
    "name": "دار السدرة (تجريبية)",
    "kind": "publisher",
-   "sample": true
+   "sample": true,
+   "name_en": "Al Sidra Press (sample)"
   },
   {
    "id": 4,
    "name": "مكتبة السوق القديم (تجريبية)",
    "kind": "library",
-   "sample": true
+   "sample": true,
+   "name_en": "Old Souq Bookshop (sample)"
   },
   {
    "id": 5,
    "name": "دار الموج (تجريبية)",
    "kind": "publisher",
-   "sample": true
+   "sample": true,
+   "name_en": "Al Mawj Press (sample)"
   }
  ],
  "offers": [
@@ -704,24 +773,31 @@ window.STORE = {
    "starts": "",
    "ends": "",
    "codes": [],
-   "sample": true
+   "sample": true,
+   "name_en": "Children's book week"
   }
  ],
  "faq": [
   {
    "id": 1,
    "q": "كيف أطلب كتابًا؟",
-   "a": "افتح صفحة الكتاب واضغط «أريد هذا الكتاب». يفتح الواتساب برسالة جاهزة فيها بيانات الكتاب، راجعها ثم اضغط إرسال."
+   "a": "افتح صفحة الكتاب واضغط «أريد هذا الكتاب». يفتح الواتساب برسالة جاهزة فيها بيانات الكتاب، راجعها ثم اضغط إرسال.",
+   "q_en": "How do I order a book?",
+   "a_en": "Open the book’s page and tap “I want this book”. WhatsApp opens with a ready message containing the book’s details. Check it, then tap send."
   },
   {
    "id": 2,
    "q": "هل أستطيع طلب أكثر من كتاب؟",
-   "a": "نعم. أضف الكتب إلى قائمة الطلب وحدّد الكمية، ثم أرسلها كلها في رسالة واحدة."
+   "a": "نعم. أضف الكتب إلى قائمة الطلب وحدّد الكمية، ثم أرسلها كلها في رسالة واحدة.",
+   "q_en": "Can I order more than one book?",
+   "a_en": "Yes. Add the books to your order list, set the quantities, then send them all in one message."
   },
   {
    "id": 3,
    "q": "هل أدفع من الموقع؟",
-   "a": "لا يوجد دفع في الموقع. نتفق معك على تفاصيل الشراء في الواتساب."
+   "a": "لا يوجد دفع في الموقع. نتفق معك على تفاصيل الشراء في الواتساب.",
+   "q_en": "Do I pay on this site?",
+   "a_en": "There is no payment on this site. We agree the purchase details with you on WhatsApp."
   }
  ]
 };

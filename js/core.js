@@ -12,7 +12,7 @@ const DEFAULTS = {
   hero_title: 'كتابك القادم ينتظرك', hero_text: 'اكتشف عالمًا من الكتب والمعرفة، واختر ما يناسب اهتماماتك بكل سهولة.',
   sections: SECTIONS.map(([k, title]) => ({ k, title, on: true })),
   about: 'مكتبة عُمانية لعرض الكتب الورقية والإلكترونية. تختار كتابك من الموقع، ونكمل معك الطلب على الواتساب.', about_page: '',
-  whatsapp: '', phone: '', email: '', address: '', hours: '', instagram: '', x: '', tiktok: '', facebook: '', snapchat: '', youtube: '',
+  privacy: '', favicon: '', whatsapp: '', phone: '', email: '', address: '', hours: '', instagram: '', x: '', tiktok: '', facebook: '', snapchat: '', youtube: '',
   offers_on: 'yes', offers_title: 'العروض والخصومات', offers_intro: 'أسعار مخفّضة لفترة محدودة أو حتى نفاد النسخ.', list_on: 'yes', fav_on: 'yes',
   currency: 'ر.ع.', currency_long: 'ريال عُماني', decimals: '3', low_stock: '3',
   c_bg: '#F8F5EE', c_sand: '#E6D8C4', c_dark: '#392B23', c_gold: '#B98249', c_olive: '#829078', c_blue: '#A5D4E5',
@@ -55,7 +55,9 @@ function count(n, k = 'book') { const p = { book: ['كتاب واحد', 'كتا�
 /* الأنواع والتوفر */
 const KINDS = { paper: 'ورقي', ebook: 'إلكتروني', both: 'ورقي وإلكتروني' };
 const eds = (b) => b.kind === 'both' ? ['paper', 'ebook'] : [b.kind];
-const avail = (b, ed) => b.status !== 'auto' ? b.status : ed === 'ebook' ? 'in' : !b.stock ? 'out' : b.stock <= +S().low_stock ? 'low' : 'in';
+const statusOf = (b, ed) => (b.kind === 'both' && ed === 'ebook' ? b.eStatus : b.status) || 'auto'; // لكل نوع حالة مستقلة
+const minOf = (b) => b.min ?? +S().low_stock;
+const avail = (b, ed) => statusOf(b, ed) !== 'auto' ? statusOf(b, ed) : ed === 'ebook' ? 'in' : !b.stock ? 'out' : b.stock <= minOf(b) ? 'low' : 'in';
 const canBuy = (b, ed) => ['in', 'low'].includes(avail(b, ed));
 const edOf = (b) => eds(b).find((e) => canBuy(b, e)) || eds(b)[0];
 const AVAIL = { in: 'متوفر', low: 'كمية محدودة', out: 'نفدت الكمية', soon: 'قريبًا' };
@@ -63,7 +65,7 @@ const AVAIL = { in: 'متوفر', low: 'كمية محدودة', out: 'نفدت �
 /* الأسعار: خصم واحد فقط على كل كتاب. إن انطبق أكثر من عرض يُؤخذ السعر الأقل، ولا تُجمع الخصومات */
 const discounted = (p, pc) => { const r = Math.round(p * (100 - pc) / 100 / 50) * 50; return r > 0 && r < p ? r : Math.floor(p * (100 - pc) / 100); };
 const offerLive = (o) => !o.hidden && within(o.starts, o.ends);
-const offerHits = (o, b) => o.scope === 'all' || (o.scope === 'cat' ? [b.cat, b.subcat].includes(+o.cat) : (o.codes || []).includes(b.code));
+const offerHits = (o, b) => o.scope === 'all' || (o.scope === 'pub' ? !!o.publisher && b.publisher === o.publisher : o.scope === 'cat' ? [b.cat, b.subcat].includes(+o.cat) : (o.codes || []).includes(b.code));
 const offerPrice = (o, p) => o.kind === 'amount' ? p - o.value : discounted(p, o.value);
 function deal(b, ed = edOf(b)) {
   const base = b.kind === 'both' && ed === 'ebook' ? b.ePrice : b.price; let best = { base, final: base, off: 0, on: false };
@@ -78,7 +80,8 @@ const final = (b) => deal(b).final;
 /* الكتب */
 const catBy = (id) => D.categories.find((c) => c.id === +id);
 const inCat = (b, id) => b.cat === +id || b.subcat === +id;
-const shown = () => D.books.filter((b) => b.pub === 'live');
+const isLive = (b) => !!b && b.pub === 'live' && (!b.publishAt || within(b.publishAt, '')); // المجدول لا يظهر قبل موعده
+const shown = () => D.books.filter(isLive);
 const byCode = (c) => D.books.find((b) => b.code.toLowerCase() === String(c).toLowerCase());
 const hay = (b) => norm([b.title, b.sub, b.author, catBy(b.cat)?.name, catBy(b.subcat)?.name, b.publisher, b.library, b.keywords, b.code, b.isbn, (b.isbn || '').replace(/\D/g, '')].filter(Boolean).join(' '));
 const search = (rows, q) => { const w = norm(q).split(' ').filter(Boolean); return rows.filter((b) => { const h = hay(b); return w.every((x) => h.includes(x)); }); };
@@ -105,9 +108,16 @@ const bookMessage = (b, ed = edOf(b), qty = 1) => fill(canBuy(b, ed) ? S().wa_bo
 /* محفوظات الزائر في متصفحه: المفضلة، وقائمة الطلب، وما شاهده */
 const store = (k, ok) => ({ read() { try { const l = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(l) ? l.filter(ok) : []; } catch { return []; } }, write(l) { try { localStorage.setItem(k, JSON.stringify(l)); } catch { /* التخزين مقفل */ } } });
 const FAV = store('fav-codes', (x) => typeof x === 'string'), SEEN = store('seen-codes', (x) => typeof x === 'string'), CART = store('order-list', (x) => x && typeof x.code === 'string' && KINDS[x.ed] && x.qty >= 1 && x.qty <= 99);
-const cart = () => CART.read().map((x) => ({ ...x, b: byCode(x.code) })).filter((x) => x.b && x.b.pub === 'live' && eds(x.b).includes(x.ed) && canBuy(x.b, x.ed)).map((x) => ({ ...x, one: deal(x.b, x.ed).final }));
+const cart = () => CART.read().map((x) => ({ ...x, b: byCode(x.code) })).filter((x) => isLive(x.b) && eds(x.b).includes(x.ed) && canBuy(x.b, x.ed)).map((x) => ({ ...x, one: deal(x.b, x.ed).final }));
 const cartTotal = (l) => l.reduce((a, x) => a + x.one * x.qty, 0);
 const cartMessage = (l) => fill(S().wa_list, { 'القائمة': l.map((x, i) => `${i + 1}. ${x.b.title}${x.b.author ? `، ${x.b.author}` : ''}\n   النوع: ${KINDS[x.ed]} | الرمز: ${x.b.code}\n   الكمية: ${x.qty} × ${amount(x.one)} = ${longMoney(x.one * x.qty)}`).join('\n'), 'الإجمالي': longMoney(cartTotal(l)) });
+
+/* تنسيق الوصف: ## عنوان، - بند، **غامق**. يُخزَّن نصًا ويُحوَّل هنا إلى HTML بعد تهريبه */
+function rich(t) {
+  const out = []; let li = []; const inl = (s) => raw(esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')), flush = () => { if (li.length) out.push(html`<ul>${li}</ul>`); li = []; };
+  for (const l of String(t || '').split(/\n+/)) { if (!l.trim()) continue; if (/^- /.test(l)) { li.push(html`<li>${inl(l.slice(2))}</li>`); continue; } flush(); out.push(/^## /.test(l) ? html`<h3>${inl(l.slice(3))}</h3>` : html`<p>${inl(l)}</p>`); }
+  flush(); return html`${out}`;
+}
 
 let toastT;
 function toast(t, bad) { const e = $('#toast'); e.textContent = t; e.className = bad ? 'bad' : ''; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, bad ? 9000 : 5000); }

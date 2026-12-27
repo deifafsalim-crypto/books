@@ -7,7 +7,7 @@ function paint() {
 let current = null, adminFresh = false;
 const route = () => { const h = location.hash.startsWith('#/') ? location.hash.slice(2) : '', [p, q] = h.split('?'); return { parts: p.split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), q: new URLSearchParams(q) }; };
 /* ألوان الهوية من الإعدادات */
-function theme() { const s = S(), r = document.documentElement.style; for (const [k, v] of [['ivory', 'c_bg'], ['sand', 'c_sand'], ['brown', 'c_dark'], ['gold', 'c_gold'], ['olive', 'c_olive'], ['blue', 'c_blue']]) /^#[0-9a-f]{6}$/i.test(s[v]) && s[v].toLowerCase() !== DEFAULTS[v].toLowerCase() ? r.setProperty(`--${k}`, s[v]) : r.removeProperty(`--${k}`); }
+function theme() { const ic = $('link[rel=icon]'); if (ic) { const h = S().favicon ? img(S().favicon, true) : 'icon.svg'; if (ic.getAttribute('href') !== h) { ic.removeAttribute('type'); ic.href = h; } } const s = S(), r = document.documentElement.style; for (const [k, v] of [['ivory', 'c_bg'], ['sand', 'c_sand'], ['brown', 'c_dark'], ['gold', 'c_gold'], ['olive', 'c_olive'], ['blue', 'c_blue']]) /^#[0-9a-f]{6}$/i.test(s[v]) && s[v].toLowerCase() !== DEFAULTS[v].toLowerCase() ? r.setProperty(`--${k}`, s[v]) : r.removeProperty(`--${k}`); }
 function showStore(a, r) {
   $('#css-store').disabled = false; if (MANAGER) $('#css-admin').disabled = true; theme();
   r ||= ['هذه الصفحة غير موجودة', page('هذه الصفحة غير موجودة', html`<div class="empty"><p>ربما أُزيل الكتاب، أو نُشر قبل لحظات فانتظر دقيقة ثم حدّث الصفحة.</p><a class="btn main" href="#/books">عرض جميع الكتب</a></div>`)];
@@ -17,9 +17,10 @@ function render() {
   const { parts: [a = '', b0, c], q } = route(), app = $('#app'); let b = b0;
   if (MANAGER && a === 'admin') {
     $('#css-store').disabled = true; $('#css-admin').disabled = false; document.documentElement.removeAttribute('style');
-    if (!GH.cfg && LIVE_SITE) b = 'connect'; // على الموقع المنشور: الدخول أولًا
-    const r = (Object.hasOwn(ADMIN, b || 'home') ? ADMIN[b || 'home'](c, q) : null) || ['books', 'غير موجود', html`<div class="none"><p>ربما حُذف هذا العنصر.</p><a class="btn" href="#/admin/books">الكتب</a></div>`];
-    app.innerHTML = String(shell(...r)); document.body.className = 'adm'; document.title = `${r[1]} | الإدارة`; mountAdmin();
+    if (!GH.cfg && LIVE_SITE && b !== 'login') b = 'login'; // على الموقع المنشور: الدخول أولًا
+    if (GH.cfg && b === 'login') b = 'home';
+    const r = (Object.hasOwn(ADMIN, b || 'home') ? ADMIN[b || 'home'](b === b0 ? c : '', q) : null) || ['books', 'غير موجود', html`<div class="none"><p>ربما حُذف هذا العنصر.</p><a class="btn" href="#/admin/books">الكتب</a></div>`];
+    app.innerHTML = String((r[0] === 'login' ? gate : shell)(...r)); document.body.className = r[0] === 'login' ? 'adm plain' : 'adm'; document.title = `${r[1]} | الإدارة`; mountAdmin();
   } else {
     showStore(a, Object.hasOwn(PAGES, a) ? PAGES[a](b, q) : null);
     if (MANAGER) app.insertAdjacentHTML('afterbegin', '<p class="back">هذه معاينة لما يراه الزبون <a href="#/admin">رجوع إلى الإدارة</a></p>');
@@ -86,7 +87,7 @@ async function show() {
   render();
 }
 addEventListener('hashchange', () => {
-  if (dirty) { const to = location.hash; history.replaceState(null, '', current); $('#ask [data-yes]').textContent = 'اترك الصفحة'; confirmFirst('عندك تعديل لم يُنشر بعد. هل تتركه؟').then((y) => { $('#ask [data-yes]').textContent = 'نعم، احذف'; if (y) { dirty = false; location.hash = to; } }); return; }
+  if (dirty) { const to = location.hash; history.replaceState(null, '', current); confirmFirst('عندك تعديل لم يُنشر بعد. هل تتركه؟', 'اترك الصفحة').then((y) => { if (y) { dirty = false; location.hash = to; } }); return; }
   const keep = [...route().q].length && current?.split('?')[0] === location.hash.split('?')[0];
   show().then(() => { if (!keep) { scrollTo(0, 0); $('#main').focus({ preventScroll: true }); } });
 });

@@ -870,6 +870,10 @@ window.STORE = {
    "sample": true,
    "name_en": "Al-Khansa",
    "bio_en": "Tumadir bint Amr, the most celebrated Arab woman poet of elegy."
+  },
+  {
+   "id": 12,
+   "name": "انا"
   }
  ],
  "houses": [

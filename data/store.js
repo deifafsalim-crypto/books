@@ -1,6 +1,93 @@
 window.STORE = {
  "settings": {
-  "whatsapp": "96895823294"
+  "site_name": "دفّتان",
+  "site_tagline": "مكتبة عُمانية",
+  "logo": "",
+  "announcement": "",
+  "hero_image": "",
+  "hero_title": "كتابك القادم ينتظرك",
+  "hero_text": "اكتشف عالمًا من الكتب والمعرفة، واختر ما يناسب اهتماماتك بكل سهولة.",
+  "sections": [
+   {
+    "k": "shelf",
+    "title": "رف الكتب المميزة",
+    "on": true
+   },
+   {
+    "k": "cats",
+    "title": "تصفّح حسب التصنيف",
+    "on": true
+   },
+   {
+    "k": "new",
+    "title": "أحدث الكتب",
+    "on": true
+   },
+   {
+    "k": "banners",
+    "title": "البنرات",
+    "on": true
+   },
+   {
+    "k": "offers",
+    "title": "عليها خصم الآن",
+    "on": true
+   },
+   {
+    "k": "suggested",
+    "title": "كتب قد تعجبك",
+    "on": true
+   },
+   {
+    "k": "houses",
+    "title": "المكتبات ودور النشر",
+    "on": true
+   },
+   {
+    "k": "about",
+    "title": "من نحن",
+    "on": true
+   }
+  ],
+  "about": "مكتبة عُمانية لعرض الكتب الورقية والإلكترونية. تختار كتابك من الموقع، ونكمل معك الطلب على الواتساب.",
+  "about_page": "",
+  "privacy": "",
+  "favicon": "",
+  "whatsapp": "96895823294",
+  "phone": "",
+  "email": "",
+  "address": "",
+  "hours": "",
+  "instagram": "",
+  "x": "",
+  "tiktok": "",
+  "facebook": "",
+  "snapchat": "",
+  "youtube": "",
+  "offers_on": "yes",
+  "offers_title": "العروض والخصومات",
+  "offers_intro": "أسعار مخفّضة لفترة محدودة أو حتى نفاد النسخ.",
+  "list_on": "yes",
+  "fav_on": "yes",
+  "currency": "ر.ع.",
+  "currency_long": "ريال عُماني",
+  "decimals": "3",
+  "low_stock": "3",
+  "c_bg": "#F8F5EE",
+  "c_sand": "#E6D8C4",
+  "c_dark": "#392B23",
+  "c_gold": "#B98249",
+  "c_olive": "#829078",
+  "c_blue": "#A5D4E5",
+  "wa_book": "السلام عليكم ورحمة الله وبركاته،\n\nأرغب في شراء الكتاب التالي:\n\nاسم الكتاب: {الاسم}\nاسم المؤلف: {المؤلف}\nنوع الكتاب: {النوع}\nالسعر: {السعر}\nالكمية المطلوبة: {الكمية}\nرمز الكتاب: {الرمز}\nرابط الكتاب: {الرابط}\n\nيرجى تزويدي بتفاصيل الشراء.\n\nشكرًا لكم.",
+  "wa_list": "السلام عليكم ورحمة الله وبركاته،\n\nأرغب في شراء الكتب التالية:\n\n{القائمة}\n\nالإجمالي: {الإجمالي}\n\nيرجى تزويدي بتفاصيل الشراء.\n\nشكرًا لكم.",
+  "wa_ask": "السلام عليكم ورحمة الله وبركاته،\n\nأستفسر عن توفر الكتاب التالي:\n\nاسم الكتاب: {الاسم}\nرمز الكتاب: {الرمز}\nرابط الكتاب: {الرابط}\n\nشكرًا لكم.",
+  "wa_general": "السلام عليكم، عندي استفسار عن كتاب.",
+  "en_on": "yes",
+  "wa_book_en": "Hello,\n\nI would like to buy this book:\n\nTitle: {الاسم}\nAuthor: {المؤلف}\nFormat: {النوع}\nPrice: {السعر}\nQuantity: {الكمية}\nBook code: {الرمز}\nLink: {الرابط}\n\nPlease send me the purchase details.\n\nThank you.",
+  "wa_list_en": "Hello,\n\nI would like to buy these books:\n\n{القائمة}\n\nTotal: {الإجمالي}\n\nPlease send me the purchase details.\n\nThank you.",
+  "wa_ask_en": "Hello,\n\nIs this book available?\n\nTitle: {الاسم}\nBook code: {الرمز}\nLink: {الرابط}\n\nThank you.",
+  "wa_general_en": "Hello, I have a question about a book."
  },
  "categories": [
   {
@@ -633,6 +720,66 @@ window.STORE = {
    "fresh": true,
    "title_en": "Kalila and Dimna",
    "brief_en": "Tales told by animals: entertainment on the surface, advice for kings underneath."
+  },
+  {
+   "code": "BK-017",
+   "added": 1798463652951,
+   "title": "ضفاف",
+   "sub": "تجربه",
+   "author": "انا",
+   "brief": "",
+   "desc": "",
+   "title_en": "",
+   "sub_en": "",
+   "brief_en": "",
+   "desc_en": "",
+   "publisher": "",
+   "library": "",
+   "lang": "العربية",
+   "isbn": "",
+   "keywords": "",
+   "saleStart": "",
+   "saleEnd": "",
+   "publishAt": "",
+   "kind": "paper",
+   "status": "auto",
+   "eStatus": "auto",
+   "color": "#33312e",
+   "cat": 4,
+   "subcat": null,
+   "shelf": false,
+   "fresh": true,
+   "suggest": false,
+   "noHome": false,
+   "noOffers": false,
+   "price": 3800,
+   "ePrice": null,
+   "sale": null,
+   "stock": 1,
+   "min": null,
+   "pages": null,
+   "year": null,
+   "images": [
+    "ib553396e8aae844a"
+   ],
+   "ratio": 0.75,
+   "pub": "live",
+   "page": true
+  }
+ ],
+ "offers": [
+  {
+   "id": 1,
+   "name": "أسبوع كتب الأطفال",
+   "kind": "percent",
+   "value": 20,
+   "scope": "cat",
+   "cat": 9,
+   "starts": "",
+   "ends": "",
+   "codes": [],
+   "sample": true,
+   "name_en": "Children's book week"
   }
  ],
  "authors": [
@@ -760,21 +907,6 @@ window.STORE = {
    "kind": "publisher",
    "sample": true,
    "name_en": "Al Mawj Press (sample)"
-  }
- ],
- "offers": [
-  {
-   "id": 1,
-   "name": "أسبوع كتب الأطفال",
-   "kind": "percent",
-   "value": 20,
-   "scope": "cat",
-   "cat": 9,
-   "starts": "",
-   "ends": "",
-   "codes": [],
-   "sample": true,
-   "name_en": "Children's book week"
   }
  ],
  "faq": [
